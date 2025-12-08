@@ -1,624 +1,675 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Database Designer Study - Project Charter</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 20px;
-            background-color: #f5f1eb;
-            line-height: 1.6;
-            color: #333;
-        }
-        
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            overflow: hidden;
-        }
-        
-        .header {
-            background: linear-gradient(135deg, #2d5d3b, #4a7c59);
-            color: white;
-            padding: 40px;
-            text-align: center;
-        }
-        
-        .header h1 {
-            margin: 0 0 10px 0;
-            font-size: 32px;
-            font-weight: bold;
-        }
-        
-        .header p {
-            margin: 0;
-            font-size: 16px;
-            opacity: 0.9;
-        }
-        
-        .content {
-            padding: 40px;
-        }
-        
-        .student-info {
-            background: #e8f5e8;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 30px;
-            border-left: 5px solid #2d5d3b;
-        }
-        
-        .student-info h3 {
-            color: #2d5d3b;
-            margin-top: 0;
-            margin-bottom: 15px;
-        }
-        
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-        }
-        
-        .info-item {
-            display: flex;
-            flex-direction: column;
-        }
-        
-        .info-label {
-            font-weight: 600;
-            color: #2d5d3b;
-            font-size: 14px;
-            margin-bottom: 5px;
-        }
-        
-        .info-value {
-            background: white;
-            padding: 10px;
-            border-radius: 5px;
-            border: 1px solid #ddd;
-            font-size: 14px;
-        }
-        
-        .section {
-            margin-bottom: 40px;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            overflow: hidden;
-        }
-        
-        .section-header {
-            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
-            padding: 20px;
-            border-bottom: 2px solid #e9ecef;
-        }
-        
-        .section-title {
-            margin: 0;
-            color: #2d5d3b;
-            font-size: 20px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .section-content {
-            padding: 20px;
-        }
-        
-        .placeholder {
-            background: #fff3cd;
-            border: 2px dashed #ffc107;
-            border-radius: 8px;
-            padding: 20px;
-            margin: 10px 0;
-            text-align: center;
-            color: #856404;
-            font-style: italic;
-        }
-        
-        .completed-work {
-            background: #d4edda;
-            border: 2px solid #28a745;
-            border-radius: 8px;
-            padding: 15px;
-            margin: 10px 0;
-        }
-        
-        .completed-header {
-            color: #155724;
-            font-weight: 600;
-            margin-bottom: 10px;
-        }
-        
-        .scope-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-top: 20px;
-        }
-        
-        .scope-card {
-            background: #f8f9fa;
-            border-radius: 8px;
-            padding: 15px;
-            border-left: 4px solid transparent;
-        }
-        
-        .scope-card.in-scope {
-            border-left-color: #28a745;
-        }
-        
-        .scope-card.roadmap {
-            border-left-color: #17a2b8;
-        }
-        
-        .scope-card.out-scope {
-            border-left-color: #dc3545;
-        }
-        
-        .scope-card h4 {
-            margin-top: 0;
-            margin-bottom: 10px;
-            font-size: 16px;
-        }
-        
-        .stakeholder-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-        }
-        
-        .stakeholder-table th {
-            background: #2d5d3b;
-            color: white;
-            padding: 12px;
-            text-align: left;
-            font-size: 14px;
-        }
-        
-        .stakeholder-table td {
-            padding: 10px 12px;
-            border-bottom: 1px solid #e9ecef;
-            font-size: 13px;
-        }
-        
-        .stakeholder-table tr:hover {
-            background: #f8f9fa;
-        }
-        
-        .power-interest-grid {
-            margin: 20px 0;
-            text-align: center;
-        }
-        
-        .grid-placeholder {
-            background: #e9ecef;
-            border: 2px dashed #6c757d;
-            border-radius: 10px;
-            padding: 40px 20px;
-            color: #6c757d;
-            font-style: italic;
-        }
-        
-        .instructions {
-            background: #e3f2fd;
-            border-radius: 8px;
-            padding: 15px;
-            margin: 15px 0;
-            font-size: 14px;
-            color: #1976d2;
-        }
-        
-        .instructions strong {
-            display: block;
-            margin-bottom: 8px;
-        }
-        
-        @media (max-width: 768px) {
-            body {
-                padding: 10px;
-            }
-            
-            .header {
-                padding: 20px;
-            }
-            
-            .content {
-                padding: 20px;
-            }
-            
-            .info-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .scope-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <title>Preparing for an Entry-Level IT Job - David Montes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f4f6fb;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #1e2a3a;
+      color: #fff;
+      padding: 20px 5%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      margin-bottom: 8px;
+      font-size: 1.8rem;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav a:hover {
+      background: #fff;
+      color: #1e2a3a;
+    }
+
+    main {
+      padding: 25px 5% 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .intro-card {
+      background: #ffffff;
+      padding: 16px 18px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+      margin-bottom: 20px;
+    }
+
+    .intro-card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .intro-card p {
+      font-size: 0.95rem;
+    }
+
+    section {
+      margin-top: 25px;
+    }
+
+    .section-card {
+      background: #ffffff;
+      padding: 18px 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+      margin-bottom: 10px;
+    }
+
+    .section-card h2 {
+      margin-bottom: 6px;
+      font-size: 1.3rem;
+      color: #1e2a3a;
+    }
+
+    .section-meta {
+      font-size: 0.85rem;
+      color: #666;
+      margin-bottom: 10px;
+    }
+
+    .section-description {
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .two-column {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    ul {
+      margin-left: 18px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    .progress-wrapper {
+      margin-top: 10px;
+      margin-bottom: 8px;
+    }
+
+    .progress-label {
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+      color: #555;
+    }
+
+    progress {
+      width: 100%;
+      height: 16px;
+    }
+
+    .note {
+      font-size: 0.85rem;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    .image-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .image-row figure {
+      flex: 1 1 260px;
+      margin: 0;
+    }
+
+    .screenshot {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      display: block;
+    }
+
+    .image-row figcaption {
+      font-size: 0.8rem;
+      color: #555;
+      margin-top: 4px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #777;
+      padding: 20px 5% 30px;
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>Database Designer Study</h1>
-            <p>Project Charter - Managing IT Projects Course</p>
-        </div>
-        
-        <div class="content">
-            <div class="student-info">
-                <h3>Student Information</h3>
-                <div class="info-grid">
-                    <div class="info-item">
-                        <div class="info-label">Student Name:</div>
-                        <div class="info-value">David Montes</div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-label">Course:</div>
-                        <div class="info-value">Managing IT Projects</div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-label">Semester:</div>
-                        <div class="info-value">Spring 2025</div>
-                    </div>
-                </div>
-            </div>
+  <header>
+    <h1>Preparing for an Entry-Level IT Job - David Montes</h1>
+    <p>Tracking my journey toward a career in IT, databases, and information systems.</p>
 
-            <div class="section">
-                <div class="section-header">
-                    <h2 class="section-title">📋 1. Project Title & Description</h2>
-                </div>
-                <div class="section-content">
-                    <div class="instructions">
-                        <strong>Instructions:</strong>
-                        Replace the placeholder below with your specific project information. Include a clear project name and 2-3 sentences describing what you will deliver.
-                    </div>
-                    
-                    <div class="placeholder">
-                        <h3>Project Title: Database Designer Study</h3>
-                        <p>The project I am pursuing for the semester is to increase my confidence levels in my skills for my career. I chose this because I do not have any direct work experience working in my chosen career, and would like to have a clear understanding of what skills I would require and what I need to do in the career. This study will develop my understanding and skills needed for my career choice and will deliver a satisfactory resume and LinkedIn profile.</p>
-                        
-                                           </div>
-                </div>
-            </div>
+    <nav>
+      <ul>
+        <li><a href="#skill-identification">Skill Identification / Research</a></li>
+        <li><a href="#learn-required-skills">Learn Required Skills</a></li>
+        <li><a href="#alison-courses">Alison Courses</a></li>
+        <li><a href="#career-website">Career Qualifications & Progress Website</a></li>
+        <li><a href="#interviewing-professionals">Interviewing Professionals</a></li>
+        <li><a href="#job-applications">Job Applications</a></li>
+      </ul>
+    </nav>
+  </header>
 
-            <div class="section">
-                <div class="section-header">
-                    <h2 class="section-title">🎯 2. Vision, Mission & Strategy Alignment</h2>
-                </div>
-                <div class="section-content">
-                    <div class="instructions">
-                        <strong>Instructions:</strong>
-                        Explain how this project aligns with your personal mission, vision, and strategic goals. Reference your previous mission/vision/strategy work.
-                    </div>
-                    
-                    <div class="placeholder">
-                        <h4>Personal Mission Connection:</h4>
-                        <p> This project supports my personal mission to have a work and impact that I am committed to, that I find interesting, and that provides value to help people. The values this project reflects are to help others and to provide meaningful value.</p>
-                        
-                        <h4>Vision Alignment:</h4>
-                        <p>Completing this project moves me towards my long-term vision for my career as it enhances my skills and ability to provide value and help others. This project is related to a career that I find interesting and aligns with my long-term vision of working towards a career that I find interesting.</p>
-                        
-                        <h4>Strategic Goal Support:</h4>
-                        <p>The strategic goals of this project enhance my ability to develop my skills further, whether it is for a goal in the near future, like getting ready to get into the job market, or enhancing my skills further to go deeper into my career path. Increasing my confidence in my skills and understanding now enhances my ability to improve and learn in the future.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="section">
-                <div class="section-header">
-                    <h2 class="section-title">💼 3. Business Case & Justification</h2>
-                </div>
-                <div class="section-content">
-                    <div class="instructions">
-                        <strong>Instructions:</strong>
-                        Describe how this project will add value to you, either professionally or personally. What benefits will you gain?
-                    </div>
-                    
-                    <div class="placeholder">
-                        <h4>Professional Value:</h4>
-                        <p>This project will benefit my career by enhancing my skills related to database design, understanding expectations as a database designer, having networking opportunities, and improving my resume and LinkedIn profile.</p>
-                        
-                        <h4>Personal Value:</h4>
-                        <p>This project will provide personal satisfaction, a confidence boost, and increased problem-solving and planning skills.</p>
-                        
-                        <h4>Learning Outcomes:</h4>
-                        <p>I will learn some technical skills related to my career, resume building, project management experience, and industry knowledge.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="section">
-                <div class="section-header">
-                    <h2 class="section-title">📏 4. High-Level Scope</h2>
-                </div>
-                <div class="section-content">
-                    <div class="completed-work">
-                        <div class="completed-header">✅ Use Your Previous Scope Assignment</div>
-                        <p>Copy and paste your scope document content from your previous assignment into the placeholders below.</p>
-                    </div>
-                    
-                    <div class="scope-grid">
-                        <div class="scope-card in-scope">
-                            <h4>✅ In Scope for Semester Project</h4>
-                            <div class="placeholder">
-                                
-                                <ul>
-                                    <li>To understand career requirements in terms of skills and experience</li>
-                                    <li>To understand where my skills currently are in relation to these requirements.</li>
-				<li> Research what tools and resources I can use to meet these requirements.</li>
-				<li>Develop my skills that are required for my career to meet their requirements.</li>
-				<li>Display the progress of the project to showcase the growth that has occurred over the project.</li>
-                                 <li>Reflect on the progress of the project’s conclusion.</li>
-                                </ul>
-                            </div>
-                        </div>
-                        
-                        <div class="scope-card roadmap">
-                            <h4>🗺️ Roadmap Items (≤6 Months)</h4>
-                            <div class="placeholder">
-                               
-                                <ul>
-                                    <li>To get an internship related to my career.</li>
-					<li>Earn more certifications related to my career.</li>
-                                    <li>To understand not only the skills needed for my career now but also how to develop them further for my future career path (example: start as a database designer but work towards database administration)</li>
-                                    <li>Research different career paths from where I want to start my career, as there may be unexpected paths.</li>
-                                </ul>
-                            </div>
-                        </div>
-                        
-                        <div class="scope-card out-scope">
-                            <h4>❌ Out of Scope</h4>
-                            <div class="placeholder">
-                                
-                                <ul>
-                                    <li>To get a job. (This could contribute towards my goal, but it contradicts it in the sense that I feel unprepared for a job. While this could work, it is risky as I would not want to underperform.</li>
-					<li>Get all the work experience required for a high-level career. (This is not possible in the time frame and is too long-term.).</li>
-                                    <li>Get all relevant certifications and get every skill that could possibly have any relevance to my career. (My goal is focused on what will generally be required. My skill set just needs to be general enough to get started in my career and not know everything about it.</li>
-                                    <li>Knowing any large-scale enterprise-level skills. (While knowing how to work for a large business scale is important, my goal is to just understand the job description’s skills, which can be scaled up as I gain work experience and not through this project.).</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="section">
-                <div class="section-header">
-                    <h2 class="section-title">👥 5. Stakeholder Register</h2>
-                </div>
-                <div class="section-content">
-                    <div class="completed-work">
-                        <div class="completed-header">✅ Use Your Previous Stakeholder Assignment</div>
-                        <p>Copy and paste your stakeholder information from your previous assignment. Include both the table and your power-interest grid.</p>
-                    </div>
-                    
-                    <table class="stakeholder-table">
-                        <thead>
-                            <tr>
-                                <th>Stakeholder</th>
-                                <th>Category</th>
-                                <th>Role/Interest</th>
-                                <th>Power</th>
-                                <th>Interest</th>
-                                <th>Engagement Strategy</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="placeholder">Myself</td>
-                                <td class="placeholder">Internal</td>
-                                <td class="placeholder">Manage Closely</td>
-                                <td class="placeholder">High</td>
-                                <td class="placeholder">High</td>
-                                <td class="placeholder">Have weekly reviews and progress reports for the project to see if deliverables are being met. </td>
-                            </tr>
-<tr>
-                                <td class="placeholder">Professor Espinoza</td>
-                                <td class="placeholder">Internal</td>
-                                <td class="placeholder">Manage Closely</td>
-                                <td class="placeholder">High</td>
-                                <td class="placeholder">High</td>
-                                <td class="placeholder">Have detailed logs or reports on the current progress of the project and ask for input bimonthly. Ask for assistance with any issues that may arise.</td>
-                            </tr>
-<tr>
-                                <td class="placeholder">Interviewed Professionals</td>
-                                <td class="placeholder">Internal</td>
-                                <td class="placeholder">Keep Satisfied</td>
-                                <td class="placeholder">High</td>
-                                <td class="placeholder">Low</td>
-                                <td class="placeholder">Consult for any extra necessary questions if needed.</td>
-                            </tr>
-<tr>
-                                <td class="placeholder">Classmates</td>
-                                <td class="placeholder">Internal</td>
-                                <td class="placeholder">Keep Informed</td>
-                                <td class="placeholder">Low</td>
-                                <td class="placeholder">High</td>
-                                <td class="placeholder">Share progress of the project and get input for deliverables that are being met.</td>
-                            </tr>
-<tr>
-                                <td class="placeholder">Future Employers</td>
-                                <td class="placeholder">External</td>
-                                <td class="placeholder">Keep Satisfied</td>
-                                <td class="placeholder">High</td>
-                                <td class="placeholder">Low</td>
-                                <td class="placeholder">Make sure requirements are being met to match what future employers may need.</td>
-                            </tr>
-<tr>
-                                <td class="placeholder">Family Members</td>
-                                <td class="placeholder">External</td>
-                                <td class="placeholder">Monitor</td>
-                                <td class="placeholder">Low</td>
-                                <td class="placeholder">Low</td>
-                                <td class="placeholder">Generally, let them know how progress on the project is occasionally and ask for input on certain aspects of the project if they can assist with them.</td>
-                            </tr>
-<tr>
-                                <td class="placeholder">Professors</td>
-                                <td class="placeholder">External</td>
-                                <td class="placeholder">Monitor</td>
-                                <td class="placeholder">Low</td>
-                                <td class="placeholder">Low</td>
-                                <td class="placeholder">Ask for assistance with meeting deliverables and any issues that may arise.</td>
-                            </tr>
-<tr>
-                                <td class="placeholder">CPPA</td>
-                                <td class="placeholder">External</td>
-                                <td class="placeholder">Keep Satisfied</td>
-                                <td class="placeholder">High</td>
-                                <td class="placeholder">Low</td>
-                                <td class="placeholder">:Have an understanding of what regulations the CPPA might need during the project.</td>
-                            </tr>
-
-                            <tr>
-
-                            </tr>
-                        </tbody>
-                    </table>
-
-                    
-                    <div class="power-interest-grid">
-                        <h4>Power-Interest Grid Visualization</h4>
-                        <div class="grid-placeholder">
-                            <img src="images/Power-Interest Grid Visualization.PNG" alt="A power-interest grid showing stakeholders categorized by their level of power and interest.">
-
-
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="section">
-                <div class="section-header">
-<h2 class="section-title"> 6. Deliverables</h2>
-<table class="stakeholder-table">
-                        <thead>
-                            <tr>
-                                <th>Deliverable Name</th>
-                                <th>Type</th>
-                                <th>Smart Description</th>
-                                <th>Definition of Done</th>
-
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td class="placeholder">Skill identification/research</td>
-                                <td class="placeholder">Intangible</td>
-                                <td class="placeholder">Identify and research skills needed for career, interview people in career, and complete by October 3rd.</td>
-                                <td class="placeholder"><ul>
-                                    <li>Word document containing research (At least 3 pages.</li>
-					<li>Notes of interviewed people(1 or 2).</li>
-                                    <li>At least 2 page analysis of interviews and research.</li>
-                                </ul>
-
-</td>
-</tr>
-<tr>
-                                <td class="placeholder">Learn other required skills from research.</td>
-                                <td class="placeholder">Intangible</td>
-                                <td class="placeholder">Ensure that I understand at least 10 skills well and learn at least 3 new skills by October 10th.</td>
-                                <td class="placeholder"><ul>
-<li>Document sources used to learn skills.</li>
-<li>Learn at least 3 skills.</li>
-<li>Update (or learn) understanding of 10 skills.</li>
-</ul>
-</td>
-
-                                
-                            </tr>
-<tr>
-                                <td class="placeholder">Certifications</td>
-                                <td class="placeholder">Tangible</td>
-                                <td class="placeholder">Obtain Oracle Database Certifications (Free) by October 24th</td>
-                                <td class="placeholder"><ul>
-<li>Complete 1-6 free Oracle Database Trainings</li>
-<li>Complete 1-6 free Oracle Database Certifications</li>
-</ul>
-</td>
-                                
-                            </tr>
-<tr>
-                                <td class="placeholder">Career Qualifications: Elevator pitch, LinkedIn and Resume</td>
-                                <td class="placeholder">Tangible</td>
-                                <td class="placeholder">Update elevator pitch, LinkedIn and resume with new skills by October 31st</td>
-                                <td class="placeholder">
-<ul>
-<li>Update Resume</li>
-<li>Update LinkedIn profile</li>
-<li>Update elevator pitch</li>
-</ul>
-</td>
-
-                            </tr>
-<tr>
-                                <td class="placeholder">Website</td>
-                                <td class="placeholder">Tangible</td>
-                                <td class="placeholder">Create website to showcase progress and completion of project by November 7th</td>
-                                <td class="placeholder">
-<ul>
-<li>Have good presentation with UI.</li>
-<li>Have all information needed with several tabs.</li>
-</ul>
-</td>
-
-                            </tr>
-
-                            <tr>
-
-                            </tr>
-                        </tbody>
-                    </table>
-<h2 class="section-title"> 7. Budget Estimation</h2>
-<div class="section-content">
-                    <div class="placeholder">
-<img src="images/Project-Budget.PNG" alt="A spreadsheet showing a project budget with labor, equipment/software, materials, and services costs.">
-                    </div>
-                </div>
-<h2 class="section-title"> 8. Project Methodology</h2>
-<div class="section-content">
-                    <div class="placeholder">
-                        <p>I believe that after looking at all the methodologies, the one that best fits my project is the Agile methodology. My main reason is that the project mirrors the factors of an agile methodology with a high level of uncertainty and volatility that is likely to change throughout the project’s progression. There are requirements that I planned and would like to meet, but those requirements have been flexible even in past planning. I was heavily considering hybrid-incremental or hybrid-iterative, but the issue is that I realized that I needed not only to refine and improve my deliverables, but also to add new goals within those deliverables as the project progresses, which would best fit an Agile method. My WBS also heavily reflects the rapid iterations and continuous adaptation of my project.</p>
-<img src="methodology diagram" alt="Agile Methodology Flowchart">
-                    
-                    </div>
-                </div>
-
-<h2 class="section-title"> 9. Project Tool Selection</h2>
-<div class="section-content">
-    <div class="placeholder">
-        <p>I tried Microsoft Project, Jira, and Trello. I ultimately chose Jira. This is because it was one of the tools that fit my methodology and fit my needs the most. The board was the feature I liked a lot, so that was one of the main parts I liked about not only Jira but Trello as well. Trello, unfortunately, while very clean, is too simple without paying for more features. Being able to add apps to increase features like Microsoft 365 or a calendar feature was nice. There was also a timeline showing when tasks needed to be done. There is a page section that could also be useful to have information. Trello and Jira were both free, and Microsoft Project, I have access to as a student, so I wouldn’t have to pay for any of them, but Jira and Trello both have features locked behind paywalls, with Trello having more locked than Jira, as someone working on their own. This helped me pick Jira.</p>
-<img src="Tool Example" alt="Jira example">
-
+  <main>
+    <!-- Intro / Overview -->
+    <div class="intro-card">
+      <h2>Overview</h2>
+      <p>
+        This website is organized into six deliverables that outline my process for preparing for a
+        career in IT and database-related roles. Each section summarizes my research, learning
+        activities, and progress toward becoming a database designer and IT/help desk professional.
+      </p>
     </div>
-</div>
-                    <h2 class="section-title">📝 Additional Charter Components</h2>
-                </div>
-                <div class="section-content">
-                    <div class="instructions">
-                        <strong>Note for Future Updates:</strong>
-                        This charter will be expanded throughout the semester as we cover additional project management components including:
-                        <ul>
-                            <li>Project Methodology Selection</li>
-                            <li>Deliverables & Definition of Done</li>
-                            <li>High-Level Timeline & Milestones</li>
-                            <li>Execution Plan Overview</li>
-                            <li>Risk Register</li>
-                            <li>Acceptance Criteria</li>
-                            <li>Project Manager Authority & Approvals</li>
-                        </ul>
-                        Keep this HTML file - you'll be adding to it as the semester progresses!
-                    </div>
-                </div>
-            </div>
+
+    <!-- 1. Skill Identification / Research -->
+    <section id="skill-identification">
+      <div class="section-card">
+        <h2>1. Skill Identification & Research</h2>
+        <div class="section-meta">
+          Goal: Identify what database and IT support roles involve and the key skills employers expect.
         </div>
-    </div>
+        <p class="section-description">
+          I researched two main paths that fit my interests and background: database designer/administrator
+          roles and IT help desk / technical support roles. For each, I looked at responsibilities,
+          skills, and example job postings to understand what I need to work toward.
+        </p>
+
+        <div class="two-column">
+          <div>
+            <h3>Database Designer / DBA Role</h3>
+            <ul>
+              <li>Translate client and business requirements into conceptual, logical, and physical data models.</li>
+              <li>Meet with stakeholders to clarify requirements and validate how data supports business processes.</li>
+              <li>Update data models when requirements change, from small datatype tweaks to redesigning relationships and applying normalization.</li>
+              <li>Design schemas, create databases, and define tables, views, keys, and constraints.</li>
+              <li>Specify indexes, stored procedures, and ETL mappings to meet performance and reporting needs.</li>
+              <li>Document the database through data dictionaries and design diagrams and consider backup, restore, and disaster recovery implications.</li>
+            </ul>
+
+            <h3>Database Skills Employers Look For</h3>
+            <ul>
+              <li>Data modeling and normalization (conceptual, logical, and physical ER/data models).</li>
+              <li>Strong SQL skills and performance tuning, plus understanding of database internals and indexing.</li>
+              <li>Knowledge of ETL processes, data warehousing, and reporting/BI tools.</li>
+              <li>Experience with multiple RDBMS platforms (SQL Server, Oracle, MySQL, PostgreSQL) and sometimes cloud databases.</li>
+              <li>Programming or scripting (SQL, Python, PHP, JavaScript/HTML) and basic backend concepts.</li>
+              <li>Software architecture awareness, project management basics, and strong communication skills.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>IT Help Desk / Technical Support Role</h3>
+            <ul>
+              <li>Provide first-line technical support to users via phone, email, chat, or in person.</li>
+              <li>Troubleshoot hardware and software issues, walk users through solutions, and escalate complex problems when necessary.</li>
+              <li>Use ticketing systems to track, document, and resolve incidents and requests.</li>
+              <li>Perform routine maintenance like updates, backups, and basic hardware replacement.</li>
+              <li>Support networking basics (Wi-Fi, LAN, connectivity issues) and common business applications.</li>
+              <li>Deliver excellent customer service and clear communication to non-technical users.</li>
+            </ul>
+
+            <h3>Typical Help Desk Requirements (from job postings)</h3>
+            <ul>
+              <li>Customer service experience and strong communication skills.</li>
+              <li>Comfort with Windows and Microsoft Office; familiarity with Mac OS and basic networking (TCP/UDP).</li>
+              <li>Experience with ticketing systems and troubleshooting in a Microsoft environment.</li>
+              <li>Associate’s or bachelor’s degree in IT or related field, or equivalent experience.</li>
+              <li>Entry-level certifications such as CompTIA A+, Network+, or Microsoft certifications are preferred.</li>
+              <li>Soft skills like patience, reliability, time management, and the ability to work under pressure.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="progress-wrapper">
+          <div class="progress-label">Research completion progress</div>
+          <progress value="100" max="100"></progress>
+          <div class="note">
+            Research will continue as I review more job postings, talk to professionals, and refine my understanding
+            of database and IT support roles.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Learn Other Required Skills from Research -->
+    <section id="learn-required-skills">
+      <div class="section-card">
+        <h2>2. Learn Other Required Skills from Research</h2>
+        <div class="section-meta">
+          Goal: Close the gap between my current skills and the skills demanded in database and IT support roles.
+        </div>
+        <p class="section-description">
+          My research showed that I need deeper expertise in SQL and database design, plus practical IT
+          support skills like troubleshooting, customer service, and working with ticketing systems.
+          I started addressing these gaps through structured learning, including SQL courses and IT
+          technician training, and by planning projects that use these skills.
+        </p>
+
+        <div class="two-column">
+          <div>
+            <h3>Skills to Strengthen</h3>
+            <ul>
+              <li>Advanced SQL querying (joins, aggregation, subqueries, conditional expressions) and query optimization.</li>
+              <li>Database performance tuning and understanding execution plans, indexes, and constraints.</li>
+              <li>Data modeling flexibility: adjusting models as requirements and data volumes change.</li>
+              <li>ETL concepts and simple data pipelines for moving and transforming data.</li>
+              <li>Hands-on troubleshooting in Windows environments and basic networking.</li>
+              <li>Customer service and communication skills for working with non-technical users.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Learning Activities</h3>
+            <ul>
+              <li>Completed SQL Essentials training with detailed notes on CRUD statements, constraints, and best practices.</li>
+              <li>Practiced SQL using SQLite and other relational databases to understand different implementations.</li>
+              <li>Built class and personal projects that include table design, CRUD operations, and simple reporting dashboards.</li>
+              <li>Completed Alison’s Essentials of Information Technology Technician Skills to strengthen IT support fundamentals.</li>
+              <li>Used LinkedIn Learning IT help desk courses to align my knowledge with real-world support environments.</li>
+            </ul>
+
+            <h3>Key SQL Concepts Learned</h3>
+            <ul>
+              <li>CRUD operations with <strong>SELECT</strong>, <strong>INSERT</strong>, <strong>UPDATE</strong>, and <strong>DELETE</strong>.</li>
+              <li>How tables, rows, and columns work together, and why primary keys and foreign keys matter.</li>
+              <li>Using aliases, <code>*</code>, and <strong>ORDER BY</strong> to control result sets.</li>
+              <li>Counting and filtering results with <strong>COUNT</strong>, <strong>WHERE</strong>, <strong>AND</strong>, <strong>OR</strong>, <strong>IN</strong>, and <strong>LIKE</strong>.</li>
+              <li>Creating tables and enforcing integrity with <strong>NOT NULL</strong>, <strong>DEFAULT</strong>, <strong>UNIQUE</strong>, and <strong>PRIMARY KEY</strong> constraints.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="progress-wrapper">
+          <div class="progress-label">Skill development progress</div>
+          <progress value="100" max="100"></progress>
+          <div class="note">
+            As I complete more practice problems, projects, and courses, I will continue updating this section to reflect new skills learned.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Alison Courses -->
+    <section id="alison-courses">
+      <div class="section-card">
+        <h2>3. Alison Courses</h2>
+        <div class="section-meta">
+          Goal: Use structured courses to strengthen technical foundations and support my database and IT career path.
+        </div>
+        <p class="section-description">
+          Alison courses have helped me formalize my learning in both databases and IT support. Below are the
+          courses I have completed and how they contribute to my goals.
+        </p>
+
+        <div class="two-column">
+          <div>
+            <h3>Completed Courses</h3>
+            <ul>
+              <li>
+                <strong>Introduction to Database Concepts</strong> – Completed with a score of <strong>80%</strong>.
+                This course built a foundation in relational database concepts such as tables, rows, columns,
+                primary keys, relationships, and basic SQL, and introduced core database and relational concepts.
+              </li>
+              <li>
+                <strong>Essentials of Information Technology Technician Skills</strong> – Completed with
+                an <strong>88%</strong> score. This course covered core IT technician responsibilities, troubleshooting,
+                hardware/software basics, networking, and professional skills useful in help desk roles, including:
+                <ul>
+                  <li>Models, providers, benefits, and risks of cloud computing.</li>
+                  <li>Recommended cybersecurity practices for incident response and disaster recovery.</li>
+                  <li>IT project management tools, techniques, and agile methodologies.</li>
+                  <li>New technologies in IT and their contribution to the global economy.</li>
+                  <li>Categorizing mobile devices by type, operating system, and security features.</li>
+                  <li>Emerging IT industry trends.</li>
+                  <li>Career development strategies, including résumé writing, interviewing, and networking.</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>Planned or In-Progress Courses</h3>
+            <ul>
+              <li>Advanced database courses focusing on performance tuning and administration.</li>
+              <li>Additional IT support/networking content to better understand infrastructure and security.</li>
+              <li>Courses that reinforce ETL, data warehousing, and reporting concepts to complement my SQL learning.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Database course screenshots -->
+        <div class="image-row">
+          <figure>
+            <img
+              src="Database allison course completion.png"
+              alt="Alison database course certificate completion screen showing 80% score"
+              class="screenshot"
+            />
+            <figcaption>
+              Completion screen for <em>Introduction to Database Concepts</em> (80% grade).
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="Allison database course completion.png"
+              alt="Alison database course modules completed and certificate message"
+              class="screenshot"
+            />
+            <figcaption>
+              Alison database course module view showing all units completed and certificate available.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- IT technician course screenshots -->
+        <div class="image-row">
+          <figure>
+            <img
+              src="Allison Essentials of Information Technology Technician Skills-1.png"
+              alt="Alison certificate screen for Essentials of Information Technology Technician Skills showing 88% completion"
+              class="screenshot"
+            />
+            <figcaption>
+              Completion screen for <em>Essentials of Information Technology Technician Skills</em> (88% grade).
+            </figcaption>
+          </figure>
+          <figure>
+            <img
+              src="Alison Progress.png"
+              alt="Alison course progress and module learning outcomes"
+              class="screenshot"
+            />
+            <figcaption>
+              Alison course module view highlighting learning outcomes for the IT technician skills course.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="progress-wrapper">
+          <div class="progress-label">Alison coursework progress</div>
+          <progress value="100" max="100"></progress>
+          <div class="note">
+            I plan to continue adding more Alison courses that align with data modeling, SQL, and IT support as I progress.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Career Qualifications and Progress Website -->
+    <section id="career-website">
+      <div class="section-card">
+        <h2>4. Career Qualifications & Progress Website</h2>
+        <div class="section-meta">
+          Goal: Present my skills, research, learning activities, and progress in a clear, professional format.
+        </div>
+        <p class="section-description">
+          This website is both a reflection of my current qualifications and a living document of my
+          progress toward database and IT support roles. It connects my research, coursework, and project
+          work with concrete career goals.
+        </p>
+
+        <div class="two-column">
+          <div>
+            <h3>Current Features</h3>
+            <ul>
+              <li>Six organized sections aligned with my course deliverables and career plan.</li>
+              <li>Summaries of database designer and IT help desk responsibilities and required skills.</li>
+              <li>Documentation of SQL, database design, and IT technician concepts from courses and notes.</li>
+              <li>Space to track informational interviews and job applications as I move closer to my target roles.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Planned Enhancements</h3>
+            <ul>
+              <li>Link to my résumé, LinkedIn profile, and GitHub or portfolio projects.</li>
+              <li>Dedicated portfolio section showing screenshots and write-ups of my Oracle APEX and AppSheet projects.</li>
+              <li>An “About Me” section matching a professional LinkedIn summary tailored to database and IT support roles.</li>
+              <li>More detailed reflections on how each course and experience moves me toward my career goals.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Career Tools Completed</h3>
+        <ul>
+          <li>A one-page résumé focused on database, SQL, and IT support skills, including project experience and certifications.</li>
+          <li>A tailored cover letter template that highlights my database projects, coursework, and interest in IT roles.</li>
+          <li>An elevator pitch I can use in networking situations and interviews to introduce myself and my goals.</li>
+          <li>Updates to my LinkedIn profile (headline, About section, skills, and projects) to match my résumé and this website.</li>
+        </ul>
+
+        <h3>Recent Project Progress (Weeks 8–11)</h3>
+        <ul>
+          <li>Updated my overall project goal after professor feedback and adjusted deliverables and dates to be realistic.</li>
+          <li>Combined separate résumé/LinkedIn/cover letter work with this website to create a single, integrated deliverable.</li>
+          <li>Completed LinkedIn Learning courses related to IT help desk and began identifying free certificate options.</li>
+          <li>Shifted some research focus toward IT help desk roles while still building depth in databases.</li>
+        </ul>
+
+        <div class="progress-wrapper">
+          <div class="progress-label">Website completion progress</div>
+          <progress value="100" max="100"></progress>
+          <div class="note">
+            As I add portfolio items, links, and more detailed reflections, this site will evolve into a stronger
+            representation of my qualifications.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Interviewing Professionals -->
+    <section id="interviewing-professionals">
+      <div class="section-card">
+        <h2>5. Interviewing Professionals</h2>
+        <div class="section-meta">
+          Goal: Learn directly from people working in my target roles and use their advice to guide my plan.
+        </div>
+        <p class="section-description">
+          Informational interviews are a key part of this project. They can give me the inside scoop
+          about specific companies, help me build connections, and even make me rethink or refine my
+          career direction based on real-world experience.
+        </p>
+
+        <div class="two-column">
+          <div>
+            <h3>Why Informational Interviews Help</h3>
+            <ul>
+              <li>Give more accurate, up-to-date insight than job descriptions alone.</li>
+              <li>Can lead to valuable connections with people who may refer or recommend me later.</li>
+              <li>Help confirm whether a role or company really fits my interests and expectations.</li>
+            </ul>
+
+            <h3>Who I Plan to Talk To</h3>
+            <ul>
+              <li>Future peers in database or IT support roles, especially people who recently joined the field.</li>
+              <li>Former employees who can share candid feedback about companies or managers.</li>
+              <li>Database administrators, desktop support specialists, and service desk technicians.</li>
+            </ul>
+
+            <h3>Planned Contacts (LinkedIn)</h3>
+            <ul>
+              <li><a href="https://www.linkedin.com/in/megan-t-lee/" target="_blank">Megan T. Lee – IT Help Desk / Support</a></li>
+              <li><a href="https://www.linkedin.com/in/rmjctech/" target="_blank">RMJC Tech – IT / Help Desk Professional</a></li>
+              <li><a href="https://www.linkedin.com/in/andrewjortega/" target="_blank">Andrew J. Ortega – IT Support</a></li>
+              <li><a href="https://www.linkedin.com/in/andrewtchan/" target="_blank">Andrew T. Chan – Database / Data Professional</a></li>
+              <li><a href="https://www.linkedin.com/in/dfalkner/" target="_blank">D. Falkner – Database / Data Professional</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Question Bank for Professionals</h3>
+            <h4>General IT Professional Questions</h4>
+            <ul>
+              <li>What inspired you to pursue a career in IT, and how did you get your start?</li>
+              <li>What does a typical day look like in your role?</li>
+              <li>What technical and soft skills do you use most often?</li>
+              <li>How has the IT field changed since you started?</li>
+              <li>What are the biggest challenges you face, and what misconceptions do people have about your work?</li>
+              <li>Which certifications or degrees have been most valuable to your career?</li>
+              <li>What advice would you give someone trying to enter the IT industry today?</li>
+            </ul>
+
+            <h4>IT Help Desk / Technical Support Questions</h4>
+            <ul>
+              <li>How did you land your first help desk position, and what entry-level certifications helped?</li>
+              <li>What does a typical support ticket workflow look like?</li>
+              <li>What kinds of issues do you handle most often, and which tools do you rely on?</li>
+              <li>How do you handle frustrated or non-technical users?</li>
+              <li>What soft skills make someone stand out in help desk roles, and what is the typical career path afterward?</li>
+            </ul>
+
+            <h4>Database Administrator (DBA) Questions</h4>
+            <ul>
+              <li>How did you first get into database administration?</li>
+              <li>Which database systems do you primarily work with?</li>
+              <li>What does a typical day as a DBA look like?</li>
+              <li>How do you ensure database security, performance, and integrity?</li>
+              <li>Which certifications are most respected for database professionals?</li>
+              <li>How can someone transition from general IT work into database administration?</li>
+            </ul>
+
+            <h4>Career Growth & Entry Advice</h4>
+            <ul>
+              <li>What was your biggest learning curve early in your career?</li>
+              <li>Are internships, certifications, or personal projects more valuable for getting hired?</li>
+              <li>How important is networking or mentorship in advancing in IT?</li>
+              <li>How do you see AI and automation affecting IT jobs in the future?</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="progress-wrapper">
+          <div class="progress-label">Interviewing professionals progress</div>
+          <progress value="30" max="100"></progress>
+          <div class="note">
+            This progress will increase as I schedule and complete real informational interviews and summarize the conversations here.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Job Applications -->
+    <section id="job-applications">
+      <div class="section-card">
+        <h2>6. Job Applications</h2>
+        <div class="section-meta">
+          Goal: Apply for internships or entry-level roles aligned with my database and IT support skills.
+        </div>
+        <p class="section-description">
+          This section tracks the types of positions I am targeting, what I learned from job descriptions,
+          and how I am preparing my résumé, cover letter, and skills to match these opportunities.
+        </p>
+
+        <div class="two-column">
+          <div>
+            <h3>Target Roles & Typical Duties</h3>
+            <ul>
+              <li><strong>Entry-Level Technical Support / Help Desk</strong> – Answer calls, troubleshoot issues remotely, assist with system setup, document tickets, and support mobile app or software configuration.</li>
+              <li><strong>IT Service Desk Technical Support</strong> – Build and deploy Windows images, support office software, manage basic networking and connectivity, and maintain IT infrastructure with strong customer service.</li>
+              <li><strong>Desktop Support Specialist</strong> – Support end users in a Microsoft environment, resolve hardware/software issues, perform installations, and assist with meetings and A/V setups.</li>
+              <li><strong>IT Administrator (junior level)</strong> – Help manage Windows PCs and servers, user accounts, security applications, backups, and basic firewall/O365 administration.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Preparation & Application Plan</h3>
+            <ul>
+              <li>Use this website, my résumé, and LinkedIn profile to present a consistent story focused on databases and IT support.</li>
+              <li>Highlight my Alison and LinkedIn Learning courses, SQL and database projects, and IT technician skills.</li>
+              <li>Apply first to local help desk, desktop support, and junior IT roles that emphasize customer service plus basic technical knowledge.</li>
+              <li>As I gain experience, begin applying to junior database, reporting analyst, or hybrid IT/data roles.</li>
+            </ul>
+
+            <h3>Applications Tracker (Template)</h3>
+            <ul>
+              <li>[Company] – Junior Database Developer / Analyst – Status: Planned / Applied / Interviewing</li>
+              <li>[Company] – IT Help Desk / Technical Support – Status: Planned / Applied / Interviewing</li>
+              <li>[Company] – Desktop Support Specialist – Status: Planned / Applied / Interviewing</li>
+              <li>[Company] – IT Administrator (entry level) – Status: Planned / Applied / Interviewing</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="progress-wrapper">
+          <div class="progress-label">Job application progress</div>
+          <progress value="100" max="100"></progress>
+          <div class="note">
+            This section will be updated as I actively start applying for internships and entry-level database or IT roles and record outcomes.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> David Montes – Career Development Plan
+  </footer>
+
+  <script>
+    // Set current year in footer automatically
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
